@@ -10,6 +10,7 @@ PostgreSQL, so `DATABASE_URL` is required (without it the API stays locked).
 ```bash
 psql "$DATABASE_URL" -f database/schema.sql                 # new database only
 psql "$DATABASE_URL" -f database/migrations/001_login.sql   # adds login (safe to re-run)
+psql "$DATABASE_URL" -f database/migrations/002_korean_account_names.sql   # Korean names for the default accounts (safe to re-run)
 cd backend
 npm run user -- add kim --name "Kim Minjun" --email kim@example.com --role ACCOUNTANT   # asks for the password
 npm run user -- disable kim                                  # or enable

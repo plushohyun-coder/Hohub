@@ -35,7 +35,7 @@ export default function Login({ onLogin }) {
   return (
     <div className="login-shell">
       <form className="panel login-panel" onSubmit={submit}>
-        <p className="eyebrow">ERP / Finance & Accounting</p>
+        <p className="eyebrow">ERP / 재무·회계</p>
         <h1>Hohub</h1>
         <label>
           아이디

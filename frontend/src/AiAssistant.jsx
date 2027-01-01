@@ -57,7 +57,7 @@ export default function AiAssistant({ onSessionEnded }) {
   return (
     <div className="panel wide ai-panel">
       <div className="ai-header">
-        <h2>AI Assistant</h2>
+        <h2>AI 어시스턴트</h2>
         <span className={`ai-badge ${enabled ? 'on' : 'off'}`}>
           {status === null ? '확인 중' : enabled ? status.model : '비활성'}
         </span>

@@ -59,11 +59,14 @@ vi .env          # 또는 File Station의 텍스트 편집기
 
 ## 4. 로그인 준비 (DB)
 
-DB에 로그인용 열과 세션 표를 추가합니다. 여러 번 실행해도 안전합니다.
+DB에 로그인용 열과 세션 표를 추가하고, 기본 계정과목 이름을 한글로 바꿉니다. 여러 번 실행해도 안전합니다.
 
 ```bash
 psql "postgres://<DB사용자>:<비밀번호>@127.0.0.1:5432/<DB이름>" -f database/migrations/001_login.sql
+psql "postgres://<DB사용자>:<비밀번호>@127.0.0.1:5432/<DB이름>" -f database/migrations/002_korean_account_names.sql
 ```
+
+계정과목 이름이나 설명을 직접 고친 계정은 바꾸지 않고 그대로 둡니다.
 
 새 DB라면 먼저 `database/schema.sql`을 적용한 뒤 위 명령을 실행합니다.
 
@@ -111,6 +114,7 @@ VPN에 연결된 PC에서 `http://<NAS-IP>:5080`을 열어 6단계에서 만든 
 cd /volume1/docker/Hohub
 git pull
 psql "postgres://<DB사용자>:<비밀번호>@127.0.0.1:5432/<DB이름>" -f database/migrations/001_login.sql   # 처음 로그인 기능을 받을 때 (다시 실행해도 안전)
+psql "postgres://<DB사용자>:<비밀번호>@127.0.0.1:5432/<DB이름>" -f database/migrations/002_korean_account_names.sql   # 기본 계정과목을 한글 이름으로 (다시 실행해도 안전)
 sudo docker compose up -d --build
 ```
 

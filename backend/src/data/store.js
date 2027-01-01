@@ -1,11 +1,11 @@
 const accounts = [
-  { id: 1, account_code: '1000', account_name: 'Cash and Cash Equivalents', account_type: 'Asset', normal_balance: 'DEBIT', description: 'Operating cash', is_active: true },
-  { id: 2, account_code: '1100', account_name: 'Accounts Receivable', account_type: 'Asset', normal_balance: 'DEBIT', description: 'Customer receivables', is_active: true },
-  { id: 3, account_code: '1200', account_name: 'Inventory', account_type: 'Asset', normal_balance: 'DEBIT', description: 'Stock inventory', is_active: true },
-  { id: 4, account_code: '2000', account_name: 'Accounts Payable', account_type: 'Liability', normal_balance: 'CREDIT', description: 'Vendor payables', is_active: true },
-  { id: 5, account_code: '3000', account_name: 'Owner Equity', account_type: 'Equity', normal_balance: 'CREDIT', description: 'Owner capital', is_active: true },
-  { id: 6, account_code: '4000', account_name: 'Sales Revenue', account_type: 'Revenue', normal_balance: 'CREDIT', description: 'Revenue from sales', is_active: true },
-  { id: 7, account_code: '5000', account_name: 'Cost of Goods Sold', account_type: 'Expense', normal_balance: 'DEBIT', description: 'Production and inventory costs', is_active: true }
+  { id: 1, account_code: '1000', account_name: '현금및현금성자산', account_type: 'Asset', normal_balance: 'DEBIT', description: 'Operating cash', is_active: true },
+  { id: 2, account_code: '1100', account_name: '매출채권', account_type: 'Asset', normal_balance: 'DEBIT', description: 'Customer receivables', is_active: true },
+  { id: 3, account_code: '1200', account_name: '재고자산', account_type: 'Asset', normal_balance: 'DEBIT', description: 'Stock inventory', is_active: true },
+  { id: 4, account_code: '2000', account_name: '매입채무', account_type: 'Liability', normal_balance: 'CREDIT', description: 'Vendor payables', is_active: true },
+  { id: 5, account_code: '3000', account_name: '자본금', account_type: 'Equity', normal_balance: 'CREDIT', description: 'Owner capital', is_active: true },
+  { id: 6, account_code: '4000', account_name: '상품매출', account_type: 'Revenue', normal_balance: 'CREDIT', description: 'Revenue from sales', is_active: true },
+  { id: 7, account_code: '5000', account_name: '매출원가', account_type: 'Expense', normal_balance: 'DEBIT', description: 'Production and inventory costs', is_active: true }
 ];
 
 let accountSequence = accounts.length + 1;
@@ -59,13 +59,13 @@ const budgets = [
 ];
 
 const trialBalance = [
-  { account_code: '1000', account_name: 'Cash and Cash Equivalents', account_type: 'Asset', debit_balance: 250000, credit_balance: 0 },
-  { account_code: '1100', account_name: 'Accounts Receivable', account_type: 'Asset', debit_balance: 120000, credit_balance: 0 },
-  { account_code: '1200', account_name: 'Inventory', account_type: 'Asset', debit_balance: 202000, credit_balance: 0 },
-  { account_code: '2000', account_name: 'Accounts Payable', account_type: 'Liability', debit_balance: 0, credit_balance: 87000 },
-  { account_code: '3000', account_name: 'Owner Equity', account_type: 'Equity', debit_balance: 0, credit_balance: 250000 },
-  { account_code: '4000', account_name: 'Sales Revenue', account_type: 'Revenue', debit_balance: 0, credit_balance: 385000 },
-  { account_code: '5000', account_name: 'Cost of Goods Sold', account_type: 'Expense', debit_balance: 150000, credit_balance: 0 }
+  { account_code: '1000', account_name: '현금및현금성자산', account_type: 'Asset', debit_balance: 250000, credit_balance: 0 },
+  { account_code: '1100', account_name: '매출채권', account_type: 'Asset', debit_balance: 120000, credit_balance: 0 },
+  { account_code: '1200', account_name: '재고자산', account_type: 'Asset', debit_balance: 202000, credit_balance: 0 },
+  { account_code: '2000', account_name: '매입채무', account_type: 'Liability', debit_balance: 0, credit_balance: 87000 },
+  { account_code: '3000', account_name: '자본금', account_type: 'Equity', debit_balance: 0, credit_balance: 250000 },
+  { account_code: '4000', account_name: '상품매출', account_type: 'Revenue', debit_balance: 0, credit_balance: 385000 },
+  { account_code: '5000', account_name: '매출원가', account_type: 'Expense', debit_balance: 150000, credit_balance: 0 }
 ];
 
 const summaryReport = () => ({

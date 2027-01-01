@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import AiAssistant from './AiAssistant.jsx';
 import Login from './Login.jsx';
+import { formatWon, labelOf, ACCOUNT_TYPE_LABELS, INVOICE_STATUS_LABELS, BUDGET_STATUS_LABELS, ROLE_LABELS } from './format.js';
 
 class SessionEnded extends Error {}
 
@@ -61,7 +62,7 @@ export default function App() {
   };
 
   if (user === undefined) {
-    return <div className="app">Loading Hohub ERP...</div>;
+    return <div className="app">Hohub를 불러오는 중…</div>;
   }
 
   if (user === null) {
@@ -69,51 +70,51 @@ export default function App() {
   }
 
   if (loading) {
-    return <div className="app">Loading Hohub ERP data...</div>;
+    return <div className="app">재무 데이터를 불러오는 중…</div>;
   }
 
   return (
     <div className="app-shell">
       <header className="topbar">
         <div>
-          <p className="eyebrow">ERP / Finance & Accounting</p>
+          <p className="eyebrow">ERP / 재무·회계</p>
           <h1>Hohub</h1>
         </div>
         <div className="user-box">
-          <span>{user.fullName} ({user.role})</span>
+          <span>{user.fullName} ({labelOf(ROLE_LABELS, user.role)})</span>
           <button type="button" onClick={logout}>로그아웃</button>
         </div>
       </header>
 
       <section className="stats-grid">
-        <StatCard label="Total Assets" value={`$${(summary?.total_assets || 0).toLocaleString()}`} />
-        <StatCard label="Total Liabilities" value={`$${(summary?.total_liabilities || 0).toLocaleString()}`} />
-        <StatCard label="Net Income" value={`$${(summary?.net_income || 0).toLocaleString()}`} />
-        <StatCard label="Cash Balance" value={`$${(summary?.cash_balance || 0).toLocaleString()}`} />
+        <StatCard label="총자산" value={formatWon(summary?.total_assets)} />
+        <StatCard label="총부채" value={formatWon(summary?.total_liabilities)} />
+        <StatCard label="당기순이익" value={formatWon(summary?.net_income)} />
+        <StatCard label="현금 잔액" value={formatWon(summary?.cash_balance)} />
       </section>
 
       <section className="panel-grid">
         <div className="panel">
-          <h2>Chart of Accounts</h2>
+          <h2>계정과목</h2>
           <ul className="line-list">
             {accounts.slice(0, 6).map((account) => (
               <li key={account.id}>
                 <span>{account.account_code}</span>
                 <strong>{account.account_name}</strong>
-                <em>{account.account_type}</em>
+                <em>{labelOf(ACCOUNT_TYPE_LABELS, account.account_type)}</em>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="panel">
-          <h2>Recent Invoices</h2>
+          <h2>최근 송장</h2>
           <ul className="line-list">
             {invoices.slice(0, 5).map((invoice) => (
               <li key={invoice.id}>
                 <span>{invoice.invoice_no}</span>
-                <strong>{invoice.status}</strong>
-                <em>${Number(invoice.total_amount || 0).toLocaleString()}</em>
+                <strong>{labelOf(INVOICE_STATUS_LABELS, invoice.status)}</strong>
+                <em>{formatWon(invoice.total_amount)}</em>
               </li>
             ))}
           </ul>
@@ -122,7 +123,7 @@ export default function App() {
 
       <section className="panel-grid">
         <div className="panel wide">
-          <h2>Budgets</h2>
+          <h2>예산</h2>
           <ul className="budget-list">
             {budgets.map((budget) => (
               <li key={budget.id}>
@@ -130,8 +131,8 @@ export default function App() {
                   <strong>{budget.budget_name}</strong>
                   <small>{budget.budget_code}</small>
                 </div>
-                <span>{budget.status}</span>
-                <em>${Number(budget.total_budget || 0).toLocaleString()}</em>
+                <span>{labelOf(BUDGET_STATUS_LABELS, budget.status)}</span>
+                <em>{formatWon(budget.total_budget)}</em>
               </li>
             ))}
           </ul>
